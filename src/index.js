@@ -88,5 +88,12 @@ app.post('/delete', async (c) => {
   await sql`DELETE FROM sales WHERE sale_date = ${body.sale_date}`
   return c.redirect('/')
 })
-
+app.get('/db-test', async (c) => {
+  try {
+    const rows = await sql`SELECT COUNT(*) AS n FROM sales`
+    return c.text(`Connected to Neon! Sales records: ${rows[0].n}`)
+  } catch (error) {
+    return c.text(`Database error: ${error.message}`, 500)
+  }
+})
 export default app
